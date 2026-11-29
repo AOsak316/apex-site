@@ -31,6 +31,16 @@ header.top::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area
 header.top .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-block:16px}
 header.top img{height:42px}
 nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:15px}
+.navbtn{display:none;background:none;border:0;padding:10px;margin:-10px;cursor:pointer;color:var(--ink,#1A1A18)}
+.navbtn svg{display:block}
+@media(max-width:900px){
+header.top .in{flex-wrap:nowrap;gap:12px}
+.navbtn{display:block}
+header.top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px max(16px,env(safe-area-inset-left,0px)) 16px;font-size:17px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+header.top.open nav{display:flex}
+header.top nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+header.top nav a.btn{margin-top:14px;text-align:center;border-bottom:0;padding:13px 20px}
+}
 nav a:hover,nav a.on{color:var(--gold)}
 nav a.btn{padding:9px 20px;color:#fff}
 nav a.btn:hover{color:#fff}
@@ -153,7 +163,8 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 <body>
 <header class="top"><div class="in">
   <a href="#home" aria-label="Apex Outdoors home"><img src="img/logo-black.png" alt="Apex Outdoors"></a>
-  <nav aria-label="Main">
+  <button class="navbtn" id="navbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h18M4 13h18M4 19h18"/></svg></button>
+  <nav aria-label="Main" id="mainnav">
     <a href="#home" data-n="home">Home</a><a href="#about-us" data-n="about-us">About us</a><a href="#the-club" data-n="the-club">The Club</a><a href="#adventures" data-n="adventures">Adventures</a><a href="#past-adventures" data-n="past-adventures">Past Adventures</a><a href="#expedition-partners" data-n="expedition-partners">Expedition Partners</a><a href="#contact" data-n="contact">Contact</a><a href="https://members.apexoutdoors.club/login">Log in</a><a href="#apply" class="btn">Apply</a>
   </nav>
 </div></header>
@@ -327,6 +338,12 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
     car.addEventListener('touchstart',function(){hold=2},{passive:true});
     document.getElementById('prev').addEventListener('click',function(){hold=2});
     document.getElementById('next').addEventListener('click',function(){hold=2});
+  })();
+  (function(){var h=document.querySelector('header.top'),b=document.getElementById('navbtn');if(!h||!b)return;
+    function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+    b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+    document.getElementById('mainnav').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+    window.addEventListener('hashchange',function(){set(false)});
   })();
   window.addEventListener('hashchange',show);show();
   document.querySelectorAll('form[data-form]').forEach(function(f){
