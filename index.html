@@ -34,7 +34,11 @@ nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:15px}
 nav a:hover,nav a.on{color:var(--gold)}
 nav a.btn{padding:9px 20px;color:#fff}
 nav a.btn:hover{color:#fff}
-.hero{min-height:min(780px,90vh);display:flex;align-items:flex-end;background:linear-gradient(0deg,rgba(20,20,18,.78) 0%,rgba(20,20,18,.25) 55%,rgba(20,20,18,.05) 100%),var(--img) center/cover no-repeat}
+.hero{min-height:min(780px,90vh);display:flex;align-items:flex-end;background:var(--img) center/cover no-repeat;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,20,18,.78) 0%,rgba(20,20,18,.25) 55%,rgba(20,20,18,.05) 100%)}
+.hero .in{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.hero video{display:none}}
 .hero .btn{background:#fff;color:var(--dark)}
 .hero .in{width:100%;padding-block:0 72px}
 .hero h1{font-size:clamp(42px,6.6vw,80px);line-height:1;letter-spacing:-.045em;color:#fff;margin-bottom:20px}
@@ -157,7 +161,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 <main>
 <!-- HOME -->
 <div class="page" id="home">
-  <section class="hero" style="--img:url(img/adler2.jpg)"><div class="in">
+  <section class="hero" style="--img:url(img/adler2.jpg)"><video autoplay muted loop playsinline preload="auto" poster="img/adler2.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video><div class="in">
     <h1>LIFE. WELL. LIVED.</h1><p>An elite outdoors club for driven leaders. Wichita, Kansas.</p><a href="#apply" class="btn">Apply for membership</a>
   </div></section>
   <section class="s"><div class="in"><div class="eyebrow">What we do</div><h2 style="max-width:760px">A private club for driven leaders who would rather be outside.</h2>
