@@ -101,17 +101,6 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 .cb{position:absolute;top:calc(min(378px,68vw)/3 - 22px);z-index:3;width:72px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
 .cb.l{left:12px}.cb.r{right:12px}
 .cb:hover svg{transform:scale(1.12)}.cb svg{transition:transform .2s}
-#edbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;background:#1A1A18;color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:500 14px Inter,sans-serif;max-width:calc(100% - 24px)}
-#edbar button{background:#fff;color:#1A1A18;border:0;padding:9px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
-#edbar button.on{background:#F2BA5C}
-#edout{position:fixed;inset:auto 12px 76px 12px;z-index:21;background:#fff;color:#1A1A18;border:1px solid #1A1A18;padding:12px;display:none;max-width:720px;margin-inline:auto}
-#edout textarea{width:100%;height:220px;font:13px/1.4 'Azeret Mono',monospace}
-body.edit [data-ed]{outline:1px dashed #F2BA5C;outline-offset:2px;cursor:text}
-body.edit [data-ed].chg{outline:2px solid #F2BA5C;background:rgba(242,186,92,.18)}
-body.edit main img,body.edit .rp{cursor:pointer}
-body.edit main img:hover{outline:3px solid #F2BA5C}
-.rp{display:none;position:absolute;right:16px;top:16px;z-index:3;background:#F2BA5C;color:#1A1A18;border:0;padding:10px 14px;font:500 13px Inter,sans-serif}
-body.edit .rp{display:block}
 .hero,.sw .ph{position:relative}
 .zw{overflow:hidden}
 .zw img{transition:transform .6s cubic-bezier(.2,.6,.2,1);will-change:transform}
@@ -292,9 +281,6 @@ body.edit .rp{display:block}
   <div class="fl"><a href="#contact">Contact</a><a href="https://members.apexoutdoors.club/login">Member login</a><a href="#expedition-partners">Expedition Partners</a><a href="#terms">Terms &amp; Conditions</a></div>
 </div></footer>
 
-<div id="edbar" role="toolbar" aria-label="Edit tools"><button id="edtoggle" type="button">Edit text and photos</button><span id="edcount" style="display:none"></span><button id="edcopy" type="button" style="display:none">Copy my changes</button><button id="edreset" type="button" style="display:none">Undo all</button></div>
-<div id="edout"><p style="margin:0 0 8px;font-size:13px">Select all, copy, and paste this into the chat with Claude.</p><textarea id="edta" readonly></textarea><p style="margin:8px 0 0"><button type="button" id="edclose" style="background:#1A1A18;color:#fff;border:0;padding:8px 14px">Close</button></p></div>
-<input type="file" id="edfile" accept="image/*" hidden>
 <script>
 (function(){
   var pages=Array.prototype.slice.call(document.querySelectorAll('.page')),ids=pages.map(function(p){return p.id});
@@ -338,33 +324,6 @@ body.edit .rp{display:block}
     document.getElementById('prev').addEventListener('click',function(){hold=2});
     document.getElementById('next').addEventListener('click',function(){hold=2});
   })();
-  /* ---- edit mode ---- */
-  var SEL='h1,h2,h3,main p,li,.ben b,figcaption b,figcaption span,.meta,.eyebrow';
-  var eds=[];document.querySelectorAll('main '+SEL.replace(/,main p/,',p')).forEach(function(e){if(e.closest('form,nav,button,[data-clone]'))return;if(e.querySelector('h1,h2,h3,p,li'))return;e.setAttribute('data-ed','1');e._o=e.textContent;eds.push(e);});
-  var imgs=[];document.querySelectorAll('main img').forEach(function(i){if(i.closest('[data-clone]'))return;i._o=i.getAttribute('src');imgs.push(i)});
-  var bgs=[];document.querySelectorAll('.hero,.sw .ph').forEach(function(b){b._o=b.style.getPropertyValue('--img');bgs.push(b);var r=document.createElement('button');r.type='button';r.className='rp';r.textContent='Replace photo';b.appendChild(r);b._r=r;});
-  var edit=false,target=null,reps=new Map();
-  var $=function(i){return document.getElementById(i)};
-  function pg(e){var p=e.closest('.page');return p?p.id:'?'}
-  function ref(i){return (i.getAttribute('alt')||'photo')+' ('+pg(i)+', was '+i._o+')'}
-  function count(){var n=0;eds.forEach(function(e){var c=e.textContent!==e._o;e.classList.toggle('chg',c);if(c)n++});n+=reps.size;$('edcount').style.display=n?'inline':'none';$('edcount').textContent=n+' change'+(n===1?'':'s');$('edcopy').style.display=n?'inline-block':'none';$('edreset').style.display=n?'inline-block':'none';}
-  $('edtoggle').onclick=function(){edit=!edit;document.body.classList.toggle('edit',edit);this.classList.toggle('on',edit);this.textContent=edit?'Done editing':'Edit text and photos';eds.forEach(function(e){e.contentEditable=edit?'true':'false'});count();};
-  eds.forEach(function(e){e.addEventListener('input',count);e.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();}});});
-  document.addEventListener('click',function(ev){
-    if(!edit)return;var t=ev.target;
-    if(t.closest&&t.closest('[data-ed]')&&t.closest('a')){ev.preventDefault();return;}
-    if(t.classList&&t.classList.contains('rp')){ev.preventDefault();target=t.parentNode;$('edfile').click();return;}
-    if(t.tagName==='IMG'&&t.closest('main')&&!t.closest('[data-clone]')){ev.preventDefault();target=t;$('edfile').click();}
-  },true);
-  $('edfile').onchange=function(){var f=this.files[0];this.value='';if(!f||!target)return;var u=URL.createObjectURL(f);
-    if(target.tagName==='IMG'){target.src=u;reps.set(target,'Replace '+ref(target)+' with the file "'+f.name+'"');}
-    else{target.style.setProperty('--img','url('+u+')');reps.set(target,'Replace the large photo ('+pg(target)+', was '+target._o+') with the file "'+f.name+'"');}
-    count();};
-  $('edreset').onclick=function(){eds.forEach(function(e){e.textContent=e._o});imgs.forEach(function(i){i.setAttribute('src',i._o)});bgs.forEach(function(b){b.style.setProperty('--img',b._o)});reps.clear();count();};
-  $('edcopy').onclick=function(){var out=['Website changes:',''];eds.forEach(function(e){if(e.textContent!==e._o)out.push('['+pg(e)+'] Change "'+e._o.trim()+'" to "'+e.textContent.trim()+'"')});reps.forEach(function(v){out.push(v)});
-    var txt=out.join('\n');$('edta').value=txt;$('edout').style.display='block';$('edta').focus();$('edta').select();
-    try{navigator.clipboard.writeText(txt).catch(function(){})}catch(x){}};
-  $('edclose').onclick=function(){$('edout').style.display='none'};
   window.addEventListener('hashchange',show);show();
   document.querySelectorAll('form[data-form]').forEach(function(f){
     f.addEventListener('submit',function(e){e.preventDefault();
