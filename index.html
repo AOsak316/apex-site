@@ -71,6 +71,7 @@ nav a.btn:hover{color:#fff}
 .mleg{display:flex;gap:22px;margin-top:10px;font:400 12px 'Azeret Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.mleg i{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}.mleg .v{background:#375F7F}.mleg .p{background:#C4D7E7;border:1px solid #375F7F}
 .plist{margin-top:44px}.chips{display:flex;flex-wrap:wrap;gap:8px}.pchip{font:400 13px 'Azeret Mono',monospace;letter-spacing:.02em;padding:8px 14px;border:1px solid var(--line)}.pchip em{font-style:normal;color:var(--muted);margin-left:10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.pchip.next{border-color:var(--gold)}.pchip.next em{color:var(--gold)}
 @media(max-width:700px){.mstats>div{padding:18px 10px 16px 14px}.mstats>div:first-child{padding-left:0}.mstats span{font-size:10px}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.ferr{color:#B3261E;margin:12px 0 0;font-size:15px}
 .zw.nophoto{background:var(--bg2);aspect-ratio:4/3}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.pc .meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}.pc h3{margin:0}@media(max-width:900px){.pgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
 .trip{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:12px 40px;padding:36px 0;border-top:1px solid var(--line)}
@@ -261,21 +262,21 @@ body.edit .rp{display:block}
     <div><h3>Logistical synergy</h3><p class="txt" style="margin-top:8px">Simpler group bookings, client expectations, travel planning and briefings before clients arrive at camp.</p></div>
     <div><h3>Sustained momentum</h3><p class="txt" style="margin-top:8px">A focus on legacy bookings: recurring annual traditions that bring steady, high-value business.</p></div></div></div></section>
   <section class="s"><div class="in"><h2>Apply to be a partner</h2>
-    <form class="f" style="margin-top:28px" data-form><div class="row"><label>Operation name<input required></label><label>Your name<input required></label></div><div class="row"><label>Email<input type="email" required></label><label>Years in operation<input required></label></div><label>Primary species or experience offered<input required></label><label>Why you fit Apex Outdoors<textarea rows="4" required></textarea></label><div><button class="btn" type="submit">Submit</button></div></form></div></section>
+    <form class="f" style="margin-top:28px" data-form data-topic="Expedition partner application"><div class="row"><label>Operation name<input name="operation" required></label><label>Your name<input name="name" required></label></div><div class="row"><label>Email<input name="email" type="email" required></label><label>Years in operation<input name="years" required></label></div><label>Primary species or experience offered<input name="species" required></label><label>Why you fit Apex Outdoors<textarea name="why" rows="4" required></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div><button class="btn" type="submit">Submit</button></div></form></div></section>
 </div>
 
 <!-- APPLY -->
 <div class="page" id="apply">
   <section class="phead" style="--img:url(img/adler2.jpg)"><div class="in"><div class="ph-in"><div class="ph-l"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M0 0h13l9 10-9 10H0l9-10z" fill="#fff"/></svg><span>Membership</span></div><h1>Request Membership Application</h1></div></div></section>
   <section class="intro"><div class="in"><p class="lead">Applicants are sponsored by a current member. Tell us a little about yourself and we will be in touch.</p></div></section>
-  <section class="s"><div class="in"><form class="f" data-form><div class="row"><label>Name<input required></label><label>Email<input type="email" required></label></div><div class="row"><label>Phone<input type="tel"></label><label>Company and title<input required></label></div><label>Why Apex Outdoors?<textarea rows="5" required placeholder="Tell us about yourself and how you heard about Apex"></textarea></label><div><button class="btn" type="submit">Submit application</button></div><p class="note">Preview only. In the live site this goes to the members site and appears on the Admin dashboard. The real application questions will match the current form.</p></form></div></section>
+  <section class="s"><div class="in"><form class="f" data-form data-topic="Membership application"><div class="row"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label></div><div class="row"><label>Phone<input name="phone" type="tel"></label><label>Company and title<input name="company" required></label></div><label>Why Apex Outdoors?<textarea name="why" rows="5" required placeholder="Tell us about yourself and how you heard about Apex"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div><button class="btn" type="submit">Submit application</button></div></form></div></section>
 </div>
 
 <!-- CONTACT -->
 <div class="page" id="contact">
   <section class="phead" style="--img:url(img/adler6.jpg)"><div class="in"><div class="ph-in"><div class="ph-l"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M0 0h13l9 10-9 10H0l9-10z" fill="#fff"/></svg><span>Contact</span></div><h1>Contact us</h1></div></div></section>
   <section class="intro"><div class="in"><p class="lead">Questions about membership, adventures or partnering with the club? Send us a note and one of the founders will get back to you.</p></div></section>
-  <section class="s"><div class="in split" style="align-items:start"><form class="f" data-form><div class="row"><label>Name<input required></label><label>Email<input type="email" required></label></div><div class="row"><label>Phone (optional)<input type="tel"></label><label>Topic<select><option>Membership</option><option>Adventures</option><option>Expedition Partners</option><option>General question</option></select></label></div><label>Message<textarea rows="5" required></textarea></label><div><button class="btn" type="submit">Send message</button></div></form></div></section>
+  <section class="s"><div class="in split" style="align-items:start"><form class="f" data-form><div class="row"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label></div><div class="row"><label>Phone (optional)<input name="phone" type="tel"></label><label>Topic<select name="topic"><option>Membership</option><option>Adventures</option><option>Expedition Partners</option><option>General question</option></select></label></div><label>Message<textarea name="message" rows="5" required></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div><button class="btn" type="submit">Send message</button></div></form></div></section>
 </div>
 
 <!-- TERMS -->
@@ -365,7 +366,18 @@ body.edit .rp{display:block}
   $('edclose').onclick=function(){$('edout').style.display='none'};
   window.addEventListener('hashchange',show);show();
   document.querySelectorAll('form[data-form]').forEach(function(f){
-    f.addEventListener('submit',function(e){e.preventDefault();var m=document.createElement('p');m.className='ok';m.textContent='Thanks. This is a preview, so nothing was sent.';f.replaceWith(m);});
+    f.addEventListener('submit',function(e){e.preventDefault();
+      var v=function(n){var el=f.elements[n];return el?String(el.value||'').trim():''},btn=f.querySelector('button[type=submit]'),old=btn.textContent;
+      var topic=f.getAttribute('data-topic')||v('topic')||'General question',msg=v('message');
+      if(f.getAttribute('data-topic')==='Membership application')msg='Company and title: '+v('company')+'\n\n'+v('why');
+      if(f.getAttribute('data-topic')==='Expedition partner application')msg='Operation: '+v('operation')+'\nYears in operation: '+v('years')+'\nPrimary species or experience offered: '+v('species')+'\n\n'+v('why');
+      var err=f.querySelector('.ferr');if(!err){err=document.createElement('p');err.className='ferr';err.setAttribute('role','alert');f.appendChild(err)}err.textContent='';
+      btn.disabled=true;btn.textContent='Sending...';
+      fetch('https://members.apexoutdoors.club/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('name'),email:v('email'),phone:v('phone'),topic:topic,message:msg,website:v('website')})})
+        .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok&&d.ok,d:d}})})
+        .then(function(x){if(x.ok){var m=document.createElement('p');m.className='ok';m.textContent='Thank you. We received your message and will be in touch soon.';f.replaceWith(m)}else{err.textContent=(x.d&&x.d.error)||'Sorry, that did not go through. Please try again, or email us directly.';btn.disabled=false;btn.textContent=old}})
+        .catch(function(){err.textContent='Sorry, that did not go through. Please check your connection and try again.';btn.disabled=false;btn.textContent=old});
+    });
   });
 })();
 </script>
