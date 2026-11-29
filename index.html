@@ -343,7 +343,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
     function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
     b.addEventListener('click',function(){set(!h.classList.contains('open'))});
     document.getElementById('mainnav').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-    window.addEventListener('hashchange',function(){set(false)});
+    window.addEventListener('hashchange',function(){set(false);document.querySelectorAll('video[controls]').forEach(function(v){var p=v.closest('.page');if(!p||p.id!==(location.hash.slice(1)||'home'))v.pause()})});
   })();
   window.addEventListener('hashchange',show);show();
   document.querySelectorAll('form[data-form]').forEach(function(f){
