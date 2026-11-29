@@ -1,0 +1,12 @@
+{
+  "name": "apex-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "update": "node build/update.mjs" },
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "sharp": "^0.33.5",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3"
+  }
+}
